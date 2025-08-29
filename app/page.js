@@ -1,7 +1,6 @@
 "use client"
 
-import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { runChat } from "@/app/chat/api"
 
@@ -12,9 +11,9 @@ export default function Home() {
 
   async function ask_bot(params) {
     setLoading(true)
-      //const resp=await runChat(params)
+      const resp=await runChat(params)
       setResponse([...response,{
-        bot:params,
+        bot:resp,
         you:params
       }])
       setLoading(false)
@@ -28,17 +27,23 @@ export default function Home() {
   const handleSend=()=>{
     const input=document.getElementById("user-message")
     ask_bot(input.value)
+    input.value=''
   }
 
 
   return (
     <div>
-      <div>
-        {responseComponents}
-      </div>
-      <div>
-        <input id="user-message"></input>
-        {loading?"loading":<button onClick={handleSend}>Send</button>}
+      <nav>
+        <h1>Chatbot</h1>
+      </nav>
+      <div className="main">
+        <div>
+          {responseComponents}
+        </div>
+        <div className="message-box">
+          <input id="user-message"></input>
+          {loading?"loading":<button onClick={handleSend}>Send</button>}
+        </div>
       </div>
     </div>
   );
